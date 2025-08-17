@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Toxicity Classification - ML Code</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .code-section {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-content {
+            padding: 25px;
+        }
+        
+        .description {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .description h4 {
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        
+        .description p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+        
+        pre {
+            background: #2d3748 !important;
+            border-radius: 8px;
+            padding: 20px !important;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #e2e8f0;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            background: #e2e8f0;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .workflow-step {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .workflow-step:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            pre {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 ML Code: Comment Toxicity Classification</h1>
+            <p>Complete Machine Learning Implementation with Python</p>
+        </div>
+        
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                ML Project Workflow
+            </div>
+            <div class="section-content">
+                <div class="workflow">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <h4>Data Collection</h4>
+                        <p>Gather labeled toxic/non-toxic comments</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <h4>Preprocessing</h4>
+                        <p>Clean and tokenize text data</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <h4>Feature Engineering</h4>
+                        <p>Convert text to numerical features</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <h4>Model Training</h4>
+                        <p>Train classification algorithms</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <h4>Evaluation</h4>
+                        <p>Test model performance</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">6</div>
+                        <h4>Deployment</h4>
+                        <p>Deploy model for predictions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                1. Data Loading & Preprocessing
+            </div>
+            <div class="section-content">
+                <div class="description">
+                    <h4>📊 Data Preparation</h4>
+                    <p>Load the dataset, handle missing values, and prepare text data for processing. This includes cleaning HTML tags, removing special characters, and basic text normalization.</p>
+                </div>
+                <pre><code class="language-python"># Import required libraries
+import pandas as pd
+import numpy as np
+import re
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+from nltk.stem import PorterStemmer
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+import matplotlib.pyplot as plt
+import seaborn as sns
+import warnings
+warnings.filterwarnings('ignore')
+
+# Download NLTK data
+nltk.download('punkt')
+nltk.download('stopwords')
+
+# Load dataset
+# Assuming we have a CSV file with 'comment' and 'toxic' columns
+df = pd.read_csv('toxic_comments.csv')
+
+# Display basic info about dataset
+print("Dataset Shape:", df.shape)
+print("\nFirst few rows:")
+print(df.head())
+
+print("\nClass distribution:")
+print(df['toxic'].value_counts())
+
+# Check for missing values
+print("\nMissing values:")
+print(df.isnull().sum())
+
+# Handle missing values
+df = df.dropna()
+
+# Basic statistics
+print(f"\nTotal comments: {len(df)}")
+print(f"Toxic comments: {df['toxic'].sum()}")
+print(f"Non-toxic comments: {len(df) - df['toxic'].sum()}")
+print(f"Toxicity rate: {df['toxic'].mean():.2%}")
+</code></pre>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                2. Text Preprocessing Functions
+            </div>
+            <div class="section-content">
+                <div class="description">
+                    <h4>🔤 Text Cleaning & Normalization</h4>
+                    <p>Create comprehensive text preprocessing functions to clean, tokenize, and normalize the comment text. This step is crucial for improving model performance.</p>
+                </div>
+                <pre><code class="language-python"># Initialize stemmer and stopwords
+stemmer = PorterStemmer()
+stop_words = set(stopwords.words('english'))
+
+def clean_text(text):
+    """
+    Comprehensive text cleaning function
+    """
+    # Convert to lowercase
+    text = text.lower()
+    
+    # Remove HTML tags
+    text = re.sub(r'<.*?>', '', text)
+    
+    # Remove URLs
+    text = re.sub(r'http\S+|www\S+|https\S+', '', text, flags=re.MULTILINE)
+    
+    # Remove user mentions and hashtags
+    text = re.sub(r'@\w+|#\w+', '', text)
+    
+    # Remove special characters and digits
+    text = re.sub(r'[^a-zA-Z\s]', '', text)
+    
+    # Remove extra whitespace
+    text = re.sub(r'\s+', ' ', text).strip()
+    
+    return text
+
+def preprocess_text(text):
+    """
+    Advanced text preprocessing with tokenization and stemming
+    """
+    # Clean the text
+    text = clean_text(text)
+    
+    # Tokenize
+    tokens = word_tokenize(text)
+    
+    # Remove stopwords and apply stemming
+    processed_tokens = [
+        stemmer.stem(token) for token in tokens 
+        if token not in stop_words and len(token) > 2
+    ]
+    
+    return ' '.join(processed_tokens)
+
+# Apply preprocessing to the dataset
+print("Preprocessing text data...")
+df['cleaned_comment'] = df['comment'].apply(preprocess_text)
+
+# Show examples of preprocessing
+print("\nPreprocessing Examples:")
+for i in range(3):
+    print(f"\nOriginal: {df['comment'].iloc[i][:100]}...")
+    print(f"Cleaned:  {df['cleaned_comment'].iloc[i][:100]}...")
+
+# Remove empty comments after preprocessing
+df = df[df['cleaned_comment'].str.len() > 0]
+print(f"\nDataset size after preprocessing: {len(df)}")
+</code></pre>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+                3. Feature Engineering & Data Splitting
+            </div>
+            <div class="section-content">
+                <div class="description">
+                    <h4>🔧 Feature Extraction</h4>
+                    <p>Convert text data into numerical features using TF-IDF vectorization. Split the data into training and testing sets for model evaluation.</p>
+                </div>
+                <pre><code class="language-python"># Prepare features and target
+X = df['cleaned_comment']
+y = df['toxic']
+
+# Split the data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+print(f"Training set size: {len(X_train)}")
+print(f"Test set size: {len(X_test)}")
+print(f"Training set toxicity rate: {y_train.mean():.2%}")
+print(f"Test set toxicity rate: {y_test.mean():.2%}")
+
+# TF-IDF Vectorization
+print("\nCreating TF-IDF features...")
+tfidf_vectorizer = TfidfVectorizer(
+    max_features=10000,      # Limit to top 10k features
+    ngram_range=(1, 2),      # Use unigrams and bigrams
+    min_df=2,                # Ignore terms that appear in less than 2 documents
+    max_df=0.95,             # Ignore terms that appear in more than 95% of documents
+    stop_words='english'     # Additional stopword removal
+)
+
+# Fit and transform the training data
+X_train_tfidf = tfidf_vectorizer.fit_transform(X_train)
+X_test_tfidf = tfidf_vectorizer.transform(X_test)
+
+print(f"TF-IDF feature matrix shape: {X_train_tfidf.shape}")
+print(f"Feature density: {X_train_tfidf.nnz / (X_train_tfidf.shape[0] * X_train_tfidf.shape[1]):.4f}")
+
+# Show most important features
+feature_names = tfidf_vectorizer.get_feature_names_out()
+print(f"\nTotal features: {len(feature_names)}")
+print(f"Sample features: {feature_names[:20]}")
+</code></pre>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                </svg>
+                4. Model Training & Comparison
+            </div>
+            <div class="section-content">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('logistic')">Logistic Regression</button>
+                    <button class="tab" onclick="showTab('random-forest')">Random Forest</button>
+                    <button class="tab" onclick="showTab('neural-network')">Neural Network</button>
+                </div>
+                
+                <div id="logistic" class="tab-content active">
+                    <div class="description">
+                        <h4>📈 Logistic Regression Model</h4>
+                        <p>A linear model that's fast to train and provides good baseline performance for text classification tasks.</p>
+                    </div>
+                    <pre><code class="language-python"># Logistic Regression Model
+print("Training Logistic Regression model...")
+lr_model = LogisticRegression(
+    random_state=42,
+    max_iter=1000,
+    C=1.0,                   # Regularization strength
+    class_weight='balanced'  # Handle class imbalance
+)
+
+# Train the model
+lr_model.fit(X_train_tfidf, y_train)
+
+# Make predictions
+y_pred_lr = lr_model.predict(X_test_tfidf)
+y_pred_proba_lr = lr_model.predict_proba(X_test_tfidf)[:, 1]
+
+# Calculate accuracy
+lr_accuracy = accuracy_score(y_test, y_pred_lr)
+print(f"Logistic Regression Accuracy: {lr_accuracy:.4f}")
+
+# Detailed classification report
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred_lr))
+
+# Feature importance (top toxic and non-toxic words)
+feature_names = tfidf_vectorizer.get_feature_names_out()
+coefficients = lr_model.coef_[0]
+
+# Top toxic indicators
+toxic_features = np.argsort(coefficients)[-20:]
+print("\nTop words indicating toxicity:")
+for idx in reversed(toxic_features):
+    print(f"{feature_names[idx]}: {coefficients[idx]:.4f}")
+
+# Top non-toxic indicators  
+nontoxic_features = np.argsort(coefficients)[:20]
+print("\nTop words indicating non-toxicity:")
+for idx in nontoxic_features:
+    print(f"{feature_names[idx]}: {coefficients[idx]:.4f}")
+</code></pre>
+                </div>
+                
+                <div id="random-forest" class="tab-content">
+                    <div class="description">
+                        <h4>🌲 Random Forest Model</h4>
+                        <p>An ensemble method that combines multiple decision trees for robust performance and feature importance analysis.</p>
+                    </div>
+                    <pre><code class="language-python"># Random Forest Model
+print("Training Random Forest model...")
+rf_model = RandomForestClassifier(
+    n_estimators=100,        # Number of trees
+    random_state=42,
+    max_depth=20,            # Prevent overfitting
+    min_samples_split=5,
+    min_samples_leaf=2,
+    class_weight='balanced'  # Handle class imbalance
+)
+
+# Train the model
+rf_model.fit(X_train_tfidf, y_train)
+
+# Make predictions
+y_pred_rf = rf_model.predict(X_test_tfidf)
+y_pred_proba_rf = rf_model.predict_proba(X_test_tfidf)[:, 1]
+
+# Calculate accuracy
+rf_accuracy = accuracy_score(y_test, y_pred_rf)
+print(f"Random Forest Accuracy: {rf_accuracy:.4f}")
+
+# Detailed classification report
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred_rf))
+
+# Feature importance
+feature_importance = rf_model.feature_importances_
+top_features_idx = np.argsort(feature_importance)[-20:]
+
+print("\nTop 20 most important features:")
+for idx in reversed(top_features_idx):
+    print(f"{feature_names[idx]}: {feature_importance[idx]:.4f}")
+
+# Model performance comparison
+print(f"\nModel Comparison:")
+print(f"Logistic Regression Accuracy: {lr_accuracy:.4f}")
+print(f"Random Forest Accuracy: {rf_accuracy:.4f}")
+</code></pre>
+                </div>
+                
+                <div id="neural-network" class="tab-content">
+                    <div class="description">
+                        <h4>🧠 Neural Network with TensorFlow</h4>
+                        <p>A deep learning approach using LSTM networks for better context understanding in text classification.</p>
+                    </div>
+                    <pre><code class="language-python"># Neural Network with TensorFlow/Keras
+import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, LSTM, Embedding, Dropout, Bidirectional
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.callbacks import EarlyStopping
+
+print("Preparing data for neural network...")
+
+# Tokenization for neural network
+max_features = 10000
+max_length = 100
+
+tokenizer = Tokenizer(num_words=max_features, oov_token="<OOV>")
+tokenizer.fit_on_texts(X_train)
+
+# Convert text to sequences
+X_train_seq = tokenizer.texts_to_sequences(X_train)
+X_test_seq = tokenizer.texts_to_sequences(X_test)
+
+# Pad sequences
+X_train_pad = pad_sequences(X_train_seq, maxlen=max_length, padding='post')
+X_test_pad = pad_sequences(X_test_seq, maxlen=max_length, padding='post')
+
+print(f"Training sequences shape: {X_train_pad.shape}")
+print(f"Test sequences shape: {X_test_pad.shape}")
+
+# Build the neural network model
+model = Sequential([
+    Embedding(max_features, 128, input_length=max_length),
+    Bidirectional(LSTM(64, dropout=0.3, recurrent_dropout=0.3)),
+    Dense(32, activation='relu'),
+    Dropout(0.5),
+    Dense(1, activation='sigmoid')
+])
+
+# Compile the model
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+
+print("\nModel Architecture:")
+model.summary()
+
+# Early stopping to prevent overfitting
+early_stopping = EarlyStopping(
+    monitor='val_loss',
+    patience=3,
+    restore_best_weights=True
+)
+
+# Train the model
+print("\nTraining neural network...")
+history = model.fit(
+    X_train_pad, y_train,
+    batch_size=32,
+    epochs=10,
+    validation_split=0.2,
+    callbacks=[early_stopping],
+    verbose=1
+)
+
+# Evaluate the model
+nn_loss, nn_accuracy = model.evaluate(X_test_pad, y_test, verbose=0)
+print(f"\nNeural Network Accuracy: {nn_accuracy:.4f}")
+
+# Make predictions
+y_pred_nn = (model.predict(X_test_pad) > 0.5).astype(int).flatten()
+y_pred_proba_nn = model.predict(X_test_pad).flatten()
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred_nn))
+</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+                5. Model Evaluation & Visualization
+            </div>
+            <div class="section-content">
+                <div class="description">
+                    <h4>📊 Performance Analysis</h4>
+                    <p>Comprehensive evaluation of all models using various metrics and visualizations including confusion matrices and ROC curves.</p>
+                </div>
+                <pre><code class="language-python"># Model Evaluation and Visualization
+from sklearn.metrics import roc_curve, auc, confusion_matrix
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Set up the plotting style
+plt.style.use('seaborn-v0_8')
+fig, axes = plt.subplots(2, 2, figsize=(15, 12))
+
+# 1. Confusion Matrices
+models = [
+    ('Logistic Regression', y_pred_lr),
+    ('Random Forest', y_pred_rf),
+    ('Neural Network', y_pred_nn)
+]
+
+for i, (name, predictions) in enumerate(models[:2]):
+    cm = confusion_matrix(y_test, predictions)
+    sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', 
+                ax=axes[0, i], cbar=False)
+    axes[0, i].set_title(f'{name} - Confusion Matrix')
+    axes[0, i].set_xlabel('Predicted')
+    axes[0, i].set_ylabel('Actual')
+
+# 2. ROC Curves
+ax_roc = axes[1, 0]
+probabilities = [
+    ('Logistic Regression', y_pred_proba_lr),
+    ('Random Forest', y_pred_proba_rf),
+    ('Neural Network', y_pred_proba_nn)
+]
+
+for name, proba in probabilities:
+    fpr, tpr, _ = roc_curve(y_test, proba)
+    roc_auc = auc(fpr, tpr)
+    ax_roc.plot(fpr, tpr, label=f'{name} (AUC = {roc_auc:.3f})')
+
+ax_roc.plot([0, 1], [0, 1], 'k--', label='Random Classifier')
+ax_roc.set_xlabel('False Positive Rate')
+ax_roc.set_ylabel('True Positive Rate')
+ax_roc.set_title('ROC Curves Comparison')
+ax_roc.legend()
+ax_roc.grid(True)
+
+# 3. Model Accuracy Comparison
+accuracies = [lr_accuracy, rf_accuracy, nn_accuracy]
+model_names = ['Logistic\nRegression', 'Random\nForest', 'Neural\nNetwork']
+
+ax_acc = axes[1, 1]
+bars = ax_acc.bar(model_names, accuracies, color=['#FF6B6B', '#4ECDC4', '#45B7D1'])
+ax_acc.set_title('Model Accuracy Comparison')
+ax_acc.set_ylabel('Accuracy')
+ax_acc.set_ylim(0.8, 1.0)
+
+# Add accuracy values on bars
+for bar, acc in zip(bars, accuracies):
+    height = bar.get_height()
+    ax_acc.text(bar.get_x() + bar.get_width()/2., height + 0.005,
+                f'{acc:.3f}', ha='center', va='bottom', fontweight='bold')
+
+plt.tight_layout()
+plt.show()
+
+# Detailed Performance Metrics
+print("\n" + "="*60)
+print("COMPREHENSIVE MODEL EVALUATION")
+print("="*60)
+
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+models_eval = [
+    ('Logistic Regression', y_pred_lr, y_pred_proba_lr),
+    ('Random Forest', y_pred_rf, y_pred_proba_rf),
+    ('Neural Network', y_pred_nn, y_pred_proba_nn)
+]
+
+results_df = pd.DataFrame()
+
+for name, predictions, probabilities in models_eval:
+    accuracy = accuracy_score(y_test, predictions)
+    precision = precision_score(y_test, predictions)
+    recall = recall_score(y_test, predictions)
+    f1 = f1_score(y_test, predictions)
+    
+    fpr, tpr, _ = roc_curve(y_test, probabilities)
+    roc_auc = auc(fpr, tpr)
+    
+    results_df = pd.concat([results_df, pd.DataFrame({
+        'Model': [name],
+        'Accuracy': [accuracy],
+        'Precision': [precision],
+        'Recall': [recall],
+        'F1-Score': [f1],
+        'ROC-AUC': [roc_auc]
+    })], ignore_index=True)
+
+print(results_df.round(4))
+
+# Find the best model
+best_model_idx = results_df['F1-Score'].idxmax()
+best_model = results_df.loc[best_model_idx, 'Model']
+print(f"\nBest performing model: {best_model}")
+print(f"F1-Score: {results_df.loc[best_model_idx, 'F1-Score']:.4f}")
+</code></pre>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                6. Model Deployment & Prediction Function
+            </div>
+            <div class="section-content">
+                <div class="description">
+                    <h4>🚀 Production-Ready Prediction System</h4>
+                    <p>Create a complete prediction pipeline that can be used in production to classify new comments in real-time.</p>
+                </div>
+                <pre><code class="language-python"># Model Deployment and Prediction Pipeline
+import joblib
+import pickle
+
+class ToxicityClassifier:
+    """
+    Production-ready toxicity classification system
+    """
+    
+    def __init__(self):
+        self.tfidf_vectorizer = None
+        self.model = None
+        self.stemmer = PorterStemmer()
+        self.stop_words = set(stopwords.words('english'))
+        
+    def preprocess_text(self, text):
+        """Preprocess text for prediction"""
+        # Clean the text
+        text = text.lower()
+        text = re.sub(r'<.*?>', '', text)
+        text = re.sub(r'http\S+|www\S+|https\S+', '', text, flags=re.MULTILINE)
+        text = re.sub(r'@\w+|#\w+', '', text)
+        text = re.sub(r'[^a-zA-Z\s]', '', text)
+        text = re.sub(r'\s+', ' ', text).strip()
+        
+        # Tokenize and stem
+        tokens = word_tokenize(text)
+        processed_tokens = [
+            self.stemmer.stem(token) for token in tokens 
+            if token not in self.stop_words and len(token) > 2
+        ]
+        
+        return ' '.join(processed_tokens)
+    
+    def train(self, X_train, y_train):
+        """Train the complete pipeline"""
+        print("Training toxicity classifier...")
+        
+        # Preprocess training data
+        X_train_processed = [self.preprocess_text(text) for text in X_train]
+        
+        # Fit TF-IDF vectorizer
+        self.tfidf_vectorizer = TfidfVectorizer(
+            max_features=10000,
+            ngram_range=(1, 2),
+            min_df=2,
+            max_df=0.95,
+            stop_words='english'
+        )
+        
+        X_train_tfidf = self.tfidf_vectorizer.fit_transform(X_train_processed)
+        
+        # Train the best performing model (Logistic Regression in this case)
+        self.model = LogisticRegression(
+            random_state=42,
+            max_iter=1000,
+            C=1.0,
+            class_weight='balanced'
+        )
+        
+        self.model.fit(X_train_tfidf, y_train)
+        print("Training completed!")
+        
+    def predict(self, text):
+        """Predict toxicity for a single comment"""
+        if self.model is None or self.tfidf_vectorizer is None:
+            raise ValueError("Model not trained yet!")
+            
+        # Preprocess the text
+        processed_text = self.preprocess_text(text)
+        
+        # Vectorize
+        text_tfidf = self.tfidf_vectorizer.transform([processed_text])
+        
+        # Predict
+        prediction = self.model.predict(text_tfidf)[0]
+        probability = self.model.predict_proba(text_tfidf)[0]
+        
+        return {
+            'is_toxic': bool(prediction),
+            'toxicity_probability': float(probability[1]),
+            'confidence': float(max(probability))
+        }
+    
+    def predict_batch(self, texts):
+        """Predict toxicity for multiple comments"""
+        results = []
+        for text in texts:
+            results.append(self.predict(text))
+        return results
+    
+    def save_model(self, filepath):
+        """Save the trained model"""
+        model_data = {
+            'tfidf_vectorizer': self.tfidf_vectorizer,
+            'model': self.model
+        }
+        joblib.dump(model_data, filepath)
+        print(f"Model saved to {filepath}")
+    
+    def load_model(self, filepath):
+        """Load a pre-trained model"""
+        model_data = joblib.load(filepath)
+        self.tfidf_vectorizer = model_data['tfidf_vectorizer']
+        self.model = model_data['model']
+        print(f"Model loaded from {filepath}")
+
+# Initialize and train the classifier
+classifier = ToxicityClassifier()
+classifier.train(X_train, y_train)
+
+# Save the trained model
+classifier.save_model('toxicity_classifier.pkl')
+
+# Test the prediction system
+test_comments = [
+    "This is a great article, thanks for sharing!",
+    "You're absolutely terrible at this",
+    "I disagree with your opinion, but respect your viewpoint",
+    "This is complete garbage and waste of time",
+    "Could you please explain this concept better?"
+]
+
+print("\n" + "="*60)
+print("TESTING PREDICTION SYSTEM")
+print("="*60)
+
+for comment in test_comments:
+    result = classifier.predict(comment)
+    status = "🔴 TOXIC" if result['is_toxic'] else "🟢 NON-TOXIC"
+    
+    print(f"\nComment: {comment}")
+    print(f"Prediction: {status}")
+    print(f"Toxicity Probability: {result['toxicity_probability']:.3f}")
+    print(f"Confidence: {result['confidence']:.3f}")
+    print("-" * 50)
+
+# Batch prediction example
+print("\nBatch Prediction Results:")
+batch_results = classifier.predict_batch(test_comments)
+for i, (comment, result) in enumerate(zip(test_comments, batch_results)):
+    print(f"{i+1}. {'TOXIC' if result['is_toxic'] else 'SAFE'} "
+          f"(p={result['toxicity_probability']:.3f})")
+</code></pre>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                7. Model Monitoring & Improvement
+            </div>
+            <div class="section-content">
+                <div class="description">
+                    <h4>📈 Continuous Improvement</h4>
+                    <p>Code for monitoring model performance over time and implementing improvements based on new data and feedback.</p>
+                </div>
+                <pre><code class="language-python"># Model Monitoring and Improvement System
+import datetime
+import json
+from collections import defaultdict
+
+class ModelMonitor:
+    """
+    System for monitoring model performance and collecting feedback
+    """
+    
+    def __init__(self):
+        self.predictions_log = []
+        self.feedback_log = []
+        self.performance_metrics = defaultdict(list)
+        
+    def log_prediction(self, text, prediction, timestamp=None):
+        """Log a prediction for monitoring"""
+        if timestamp is None:
+            timestamp = datetime.datetime.now()
+            
+        log_entry = {
+            'timestamp': timestamp.isoformat(),
+            'text': text,
+            'prediction': prediction,
+            'text_length': len(text),
+            'word_count': len(text.split())
+        }
+        
+        self.predictions_log.append(log_entry)
+        
+    def add_feedback(self, text, predicted_label, actual_label, timestamp=None):
+        """Add human feedback for model improvement"""
+        if timestamp is None:
+            timestamp = datetime.datetime.now()
+            
+        feedback_entry = {
+            'timestamp': timestamp.isoformat(),
+            'text': text,
+            'predicted_label': predicted_label,
+            'actual_label': actual_label,
+            'correct': predicted_label == actual_label
+        }
+        
+        self.feedback_log.append(feedback_entry)
+        
+    def calculate_drift_metrics(self, window_size=100):
+        """Calculate model drift metrics"""
+        if len(self.predictions_log) < window_size:
+            return None
+            
+        recent_predictions = self.predictions_log[-window_size:]
+        
+        # Calculate distribution of predictions
+        toxic_rate = sum(1 for p in recent_predictions 
+                        if p['prediction']['is_toxic']) / len(recent_predictions)
+        
+        # Calculate average confidence
+        avg_confidence = sum(p['prediction']['confidence'] 
+                           for p in recent_predictions) / len(recent_predictions)
+        
+        # Calculate text characteristics
+        avg_length = sum(p['text_length'] for p in recent_predictions) / len(recent_predictions)
+        avg_words = sum(p['word_count'] for p in recent_predictions) / len(recent_predictions)
+        
+        return {
+            'toxic_rate': toxic_rate,
+            'average_confidence': avg_confidence,
+            'average_text_length': avg_length,
+            'average_word_count': avg_words,
+            'sample_size': len(recent_predictions)
+        }
+        
+    def get_accuracy_over_time(self):
+        """Calculate accuracy based on feedback"""
+        if not self.feedback_log:
+            return None
+            
+        correct_predictions = sum(1 for f in self.feedback_log if f['correct'])
+        total_feedback = len(self.feedback_log)
+        
+        return correct_predictions / total_feedback
+        
+    def identify_misclassified_patterns(self):
+        """Identify common patterns in misclassified examples"""
+        misclassified = [f for f in self.feedback_log if not f['correct']]
+        
+        if not misclassified:
+            return None
+            
+        # Analyze false positives and false negatives
+        false_positives = [f for f in misclassified 
+                          if f['predicted_label'] and not f['actual_label']]
+        false_negatives = [f for f in misclassified 
+                          if not f['predicted_label'] and f['actual_label']]
+        
+        return {
+            'total_misclassified': len(misclassified),
+            'false_positives': len(false_positives),
+            'false_negatives': len(false_negatives),
+            'fp_examples': [f['text'] for f in false_positives[:5]],
+            'fn_examples': [f['text'] for f in false_negatives[:5]]
+        }
+        
+    def generate_report(self):
+        """Generate comprehensive monitoring report"""
+        report = {
+            'timestamp': datetime.datetime.now().isoformat(),
+            'total_predictions': len(self.predictions_log),
+            'total_feedback': len(self.feedback_log),
+        }
+        
+        # Add drift metrics
+        drift_metrics = self.calculate_drift_metrics()
+        if drift_metrics:
+            report['drift_metrics'] = drift_metrics
+            
+        # Add accuracy
+        accuracy = self.get_accuracy_over_time()
+        if accuracy:
+            report['feedback_accuracy'] = accuracy
+            
+        # Add misclassification analysis
+        misclass_analysis = self.identify_misclassified_patterns()
+        if misclass_analysis:
+            report['misclassification_analysis'] = misclass_analysis
+            
+        return report
+
+# Initialize monitoring system
+monitor = ModelMonitor()
+
+# Simulate some predictions and feedback
+sample_texts_and_labels = [
+    ("Great job on this project!", False),
+    ("This is absolutely terrible", True),
+    ("I think there might be a better approach", False),
+    ("You're completely wrong about everything", True),
+    ("Thanks for the helpful explanation", False)
+]
+
+# Log predictions
+for text, actual_label in sample_texts_and_labels:
+    prediction = classifier.predict(text)
+    monitor.log_prediction(text, prediction)
+    
+    # Simulate feedback (with some errors)
+    predicted_label = prediction['is_toxic']
+    # Add some noise to simulate real-world feedback
+    if np.random.random() < 0.1:  # 10% chance of incorrect feedback
+        actual_label = not actual_label
+        
+    monitor.add_feedback(text, predicted_label, actual_label)
+
+# Generate monitoring report
+report = monitor.generate_report()
+print("\n" + "="*60)
+print("MODEL MONITORING REPORT")
+print("="*60)
+print(json.dumps(report, indent=2))
+
+# Retraining function
+def retrain_model_with_feedback(classifier, monitor, retrain_threshold=0.85):
+    """
+    Retrain model when performance drops below threshold
+    """
+    accuracy = monitor.get_accuracy_over_time()
+    
+    if accuracy and accuracy < retrain_threshold:
+        print(f"\nModel accuracy ({accuracy:.3f}) below threshold ({retrain_threshold})")
+        print("Initiating retraining process...")
+        
+        # Collect feedback data for retraining
+        feedback_texts = [f['text'] for f in monitor.feedback_log]
+        feedback_labels = [f['actual_label'] for f in monitor.feedback_log]
+        
+        if len(feedback_texts) > 50:  # Minimum data for retraining
+            print(f"Retraining with {len(feedback_texts)} feedback examples...")
+            
+            # Combine with original training data
+            combined_texts = list(X_train) + feedback_texts
+            combined_labels = list(y_train) + feedback_labels
+            
+            # Retrain the classifier
+            classifier.train(combined_texts, combined_labels)
+            
+            print("Retraining completed!")
+            return True
+        else:
+            print("Insufficient feedback data for retraining")
+            return False
+    else:
+        print(f"Model performance ({accuracy:.3f}) is acceptable")
+        return False
+
+# Test retraining function
+retrain_model_with_feedback(classifier, monitor)
+
+print("\n" + "="*60)
+print("TOXICITY CLASSIFICATION PROJECT COMPLETE!")
+print("="*60)
+print("✅ Data preprocessing and cleaning")
+print("✅ Feature engineering with TF-IDF")
+print("✅ Multiple model training and comparison")
+print("✅ Comprehensive evaluation and visualization")
+print("✅ Production-ready prediction pipeline")
+print("✅ Model monitoring and improvement system")
+print("\nThe complete ML pipeline is ready for deployment!")
+</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        // Initialize Prism.js for syntax highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            Prism.highlightAll();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96d0e9e833427f92',t:'MTc1NDg0MzgwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
